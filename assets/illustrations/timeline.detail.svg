@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" role="img"
      class="tl-detail" data-steps="3" data-step="1"
-     aria-label="Evolution from captive portals to Hotspot 2.0 to Passpoint"
-     data-cap-1="Before Passpoint: open Wi-Fi plus a captive-portal web page (WISPr). The user finds the SSID and signs in by hand every time."
-     data-cap-2="Hotspot 2.0 added pre-association discovery (ANQP): the device can ask the network about itself before deciding to join."
-     data-cap-3="Passpoint brings it together: with a profile the device discovers, matches and joins trusted Wi-Fi automatically and securely - no portal.">
+     aria-label="Evolution from captive portal and WISPr sign-in, to 802.1X with SSID matching, to Passpoint (Hotspot 2.0) with ANQP discovery"
+     data-cap-1="Captive portal / WISPr: the SSID is open and a web page sits in the join path. The user, or a helper app using WISPr, signs in each visit, and the link itself is not encrypted."
+     data-cap-2="802.1X: the credential moves into a profile and WPA-Enterprise secures the link, so joining is automatic. But the device picks the network by its SSID name, so roaming only works when partners provision that SSID."
+     data-cap-3="Passpoint (Hotspot 2.0): before joining, the device uses ANQP to check what the network offers, such as domain, NAI realm, RCOI, venue and internet availability, against its profile. It then joins with WPA-Enterprise and EAP: no portal, and no dependence on the SSID name.">
   <style>
     .tl-detail text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
     .tl-detail .bg{fill:var(--soft,#fffbeb)} .tl-detail .acc{fill:var(--acc,#d97706)}
@@ -18,41 +18,65 @@
   </style>
 
   <rect class="bg" width="520" height="300"/>
-  <text class="tl title t1" x="28" y="40" font-size="17" textLength="230" lengthAdjust="spacingAndGlyphs">1 · Captive portal</text>
-  <text class="tl title t2" x="28" y="40" font-size="17" textLength="200" lengthAdjust="spacingAndGlyphs">2 · Hotspot 2.0</text>
-  <text class="tl title t3" x="28" y="40" font-size="17" textLength="170" lengthAdjust="spacingAndGlyphs">3 · Passpoint</text>
+  <text class="tl title t1" x="28" y="40" font-size="17" textLength="222" lengthAdjust="spacingAndGlyphs">1 · Captive portal / WISPr</text>
+  <text class="tl title t2" x="28" y="40" font-size="17" textLength="226" lengthAdjust="spacingAndGlyphs">2 · 802.1X (SSID matching)</text>
+  <text class="tl title t3" x="28" y="40" font-size="17" textLength="232" lengthAdjust="spacingAndGlyphs">3 · Passpoint (Hotspot 2.0)</text>
 
   <!-- progression arrows -->
   <path class="sacc" d="M178 160 h12 M186 155 l6 5 -6 5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
   <path class="sacc" d="M330 160 h12 M338 155 l6 5 -6 5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- stage 1: captive portal -->
+  <!-- stage 1: captive portal / WISPr (sign-in page, open lock) -->
   <g class="stage g1">
     <rect fill="#fff" class="sacc" x="42" y="96" width="134" height="128" rx="10" stroke-width="2.2"/>
-    <rect fill="#fff" class="sacc" x="62" y="116" width="94" height="62" rx="5" stroke-width="1.8"/>
-    <path class="sacc" d="M62 128 h94" stroke-width="1.8"/>
-    <rect class="acc" x="92" y="156" width="36" height="13" rx="3"/>
-    <text class="tw" x="110" y="166" font-size="8" text-anchor="middle" textLength="30" lengthAdjust="spacingAndGlyphs">SIGN IN</text>
+    <rect class="sacc" x="60" y="112" width="70" height="54" rx="5" stroke-width="2"/>
+    <path class="sacc" d="M60 123 h70" stroke-width="2"/>
+    <circle class="acc" cx="66" cy="117.5" r="1.6"/>
+    <circle class="acc" cx="72" cy="117.5" r="1.6"/>
+    <rect class="acc" x="67" y="130" width="56" height="8" rx="2.5" opacity="0.18"/>
+    <rect class="acc" x="77" y="144" width="36" height="14" rx="3"/>
+    <text class="tw" x="95" y="154" font-size="8" text-anchor="middle" textLength="30" lengthAdjust="spacingAndGlyphs">SIGN IN</text>
+    <path class="sacc" d="M147 142 v-4.5 a5 5 0 0 1 10 0" stroke-width="2"/>
+    <rect class="sacc" x="144" y="142" width="16" height="12" rx="2.5" stroke-width="2"/>
     <text class="ink" x="109" y="200" font-size="12" font-weight="800" text-anchor="middle" textLength="84" lengthAdjust="spacingAndGlyphs">Captive portal</text>
-    <text class="tm" x="109" y="215" font-size="11" text-anchor="middle" textLength="78" lengthAdjust="spacingAndGlyphs">WISPr sign-in</text>
+    <text class="tm" x="109" y="215" font-size="11" text-anchor="middle" textLength="96" lengthAdjust="spacingAndGlyphs">Open link, sign-in</text>
   </g>
-  <!-- stage 2: Hotspot 2.0 -->
+
+  <!-- stage 2: 802.1X, picked by SSID name (network list, closed lock) -->
   <g class="stage g2">
     <rect fill="#fff" class="sacc" x="194" y="96" width="134" height="128" rx="10" stroke-width="2.2"/>
-    <rect fill="#fff" class="sacc" x="234" y="112" width="40" height="62" rx="7" stroke-width="1.8"/>
-    <circle class="acc" cx="296" cy="130" r="12"/>
-    <text class="tw" x="296" y="135" font-size="14" text-anchor="middle">?</text>
-    <text class="ink" x="261" y="200" font-size="12" font-weight="800" text-anchor="middle" textLength="72" lengthAdjust="spacingAndGlyphs">Hotspot 2.0</text>
-    <text class="tm" x="261" y="215" font-size="11" text-anchor="middle" textLength="88" lengthAdjust="spacingAndGlyphs">ANQP discovery</text>
+    <rect class="acc" x="210" y="114" width="78" height="9" rx="3" opacity="0.15"/>
+    <rect class="sacc" x="210" y="130" width="78" height="16" rx="4" stroke-width="2"/>
+    <text class="tl" x="249" y="142" font-size="11" text-anchor="middle" textLength="62" lengthAdjust="spacingAndGlyphs">SSID name</text>
+    <rect class="acc" x="210" y="153" width="78" height="9" rx="3" opacity="0.15"/>
+    <path class="sacc" d="M303 142 v-4.5 a5 5 0 0 1 10 0 v4.5" stroke-width="2"/>
+    <rect class="sacc" x="300" y="142" width="16" height="12" rx="2.5" stroke-width="2"/>
+    <text class="ink" x="261" y="200" font-size="12" font-weight="800" text-anchor="middle" textLength="44" lengthAdjust="spacingAndGlyphs">802.1X</text>
+    <text class="tm" x="261" y="215" font-size="11" text-anchor="middle" textLength="104" lengthAdjust="spacingAndGlyphs">Secure, SSID match</text>
   </g>
-  <!-- stage 3: Passpoint -->
+
+  <!-- stage 3: Passpoint (Hotspot 2.0), ANQP check then secure join -->
   <g class="stage g3">
     <rect fill="#fff" class="sacc" x="346" y="96" width="134" height="128" rx="10" stroke-width="2.2"/>
-    <rect fill="#fff" class="sacc" x="386" y="112" width="40" height="62" rx="7" stroke-width="1.8"/>
-    <g transform="translate(406,143)"><circle class="ok" cx="0" cy="0" r="13"/><path d="M-6 0 l4 4 8 -9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <rect class="sacc" x="362" y="110" width="26" height="50" rx="6" stroke-width="2.2"/>
+    <rect class="sacc" x="398" y="114" width="18" height="14" rx="3" stroke-width="1.6"/>
+    <text class="tl" x="407" y="125" font-size="11" text-anchor="middle">?</text>
+    <rect class="acc" x="398" y="136" width="18" height="14" rx="3"/>
+    <path d="M402.5 143 l2.8 2.8 5.2 -5.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="sacc" d="M439 116 a10 10 0 0 1 14 0" stroke-width="2"/>
+    <path class="sacc" d="M435 111 a16 16 0 0 1 22 0" stroke-width="2"/>
+    <circle class="acc" cx="446" cy="122" r="3.5"/>
+    <path class="sacc" d="M441 142 v-4.5 a5 5 0 0 1 10 0 v4.5" stroke-width="2"/>
+    <rect class="sacc" x="438" y="142" width="16" height="12" rx="2.5" stroke-width="2"/>
     <text class="ink" x="413" y="200" font-size="12" font-weight="800" text-anchor="middle" textLength="62" lengthAdjust="spacingAndGlyphs">Passpoint</text>
-    <text class="tm" x="413" y="215" font-size="11" text-anchor="middle" textLength="86" lengthAdjust="spacingAndGlyphs">Automatic join</text>
+    <text class="tm" x="413" y="215" font-size="11" text-anchor="middle" textLength="116" lengthAdjust="spacingAndGlyphs">ANQP check, then join</text>
   </g>
+
+  <!-- selection annotation: SSID name vs ANQP -->
+  <path class="sacc" d="M42 232 v5 M42 237 h286 M328 237 v-5" stroke-width="2"/>
+  <text class="tm" x="185" y="256" font-size="12" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs">Network selected by SSID name</text>
+  <path class="sacc" d="M346 232 v5 M346 237 h134 M480 237 v-5" stroke-width="2"/>
+  <text class="tm" x="413" y="256" font-size="12" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs">Selected by ANQP</text>
 
   <!-- per-step highlight rings -->
   <g class="step s1"><rect class="sacc" x="42" y="96" width="134" height="128" rx="10" stroke-width="3"/></g>
